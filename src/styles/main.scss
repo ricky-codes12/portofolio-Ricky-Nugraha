@@ -30,6 +30,7 @@
   --brand-fill: #0b7285;
   --brand-fill-hover: #095c6c;
   --on-brand: #ffffff;
+  --rose: #be123c;
   --tint: rgba(11, 114, 133, 0.06);
   --shadow-strong: 0 24px 60px rgba(13, 27, 34, 0.16);
   --page-bg: #f5f8f9;
@@ -48,6 +49,7 @@
   --brand-fill: #4fd3e8;
   --brand-fill-hover: #86e4f2;
   --on-brand: #062028;
+  --rose: #fb7185;
   --tint: rgba(79, 211, 232, 0.06);
   --shadow-strong: 0 30px 80px rgba(0, 0, 0, 0.5);
   --page-bg: #0a1218;
@@ -324,7 +326,7 @@ main {
       align-self: flex-end;
       border-bottom-right-radius: 5px;
       color: white;
-      background: linear-gradient(135deg, var(--brand), var(--violet));
+      background: linear-gradient(135deg, var(--brand), var(--brand));
     }
   }
 
