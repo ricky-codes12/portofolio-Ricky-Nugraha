@@ -2,15 +2,13 @@ import {
   AlertCircle,
   CheckCircle2,
   Send,
-  Mail,
-  MapPin,
-  Phone,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import emailjs from "emailjs-com";
 
 import { getTranslations } from "../i18n";
+import { EMAIL, WHATSAPP_URL } from "../lib/socials";
 import { Button } from "./ui/button";
 
 function Contact({ language }) {
@@ -21,7 +19,7 @@ function Contact({ language }) {
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "rickynugraha1215@gmail.com";
+  const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || EMAIL;
 
   useEffect(() => {
     if (!message || status === "sending") return undefined;
@@ -99,69 +97,34 @@ function Contact({ language }) {
         </div>
       ) : null}
 
-      <div className="section__title">
-        <p>{t.contact.eyebrow}</p>
-        <h2>{t.contact.title}</h2>
+      <div className="contact__lead" data-reveal>
+        <h2>{t.contact.leadBold}</h2>
+        <p>{t.contact.leadText}</p>
+        <a className="contact__email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a className="contact__phone" href={WHATSAPP_URL} target="_blank" rel="noreferrer" dir="ltr">
+          WhatsApp {t.contact.phoneLabel}
+        </a>
       </div>
 
-      <div className="contact__content">
-        <div className="contact__info">
-          <div className="contact__lead">
-            <strong>{t.contact.leadBold}</strong>
-            <p>{t.contact.leadText}</p>
-          </div>
+      <form className="contact__form" onSubmit={handleSubmit} data-reveal>
+        <label>
+          <span>{t.contact.placeholderName}</span>
+          <input name="name" type="text" autoComplete="name" required />
+        </label>
+        <label>
+          <span>{t.contact.placeholderEmail}</span>
+          <input name="email" type="email" autoComplete="email" required />
+        </label>
+        <label>
+          <span>{t.contact.placeholderMessage}</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
 
-          <div>
-            <Mail size={22} />
-            <span>rickynugraha1215@gmail.com</span>
-          </div>
-
-          <div>
-            <Phone size={22} />
-            <span>{t.contact.phoneLabel}</span>
-          </div>
-
-          <div>
-            <MapPin size={22} />
-            <span>{t.contact.location}</span>
-          </div>
-        </div>
-
-        <form
-          className="contact__form"
-          onSubmit={handleSubmit}
-        >
-          <input
-            name="name"
-            type="text"
-            placeholder={t.contact.placeholderName}
-            required
-          />
-
-          <input
-            name="email"
-            type="email"
-            placeholder={t.contact.placeholderEmail}
-            required
-          />
-
-          <textarea
-            name="message"
-            placeholder={t.contact.placeholderMessage}
-            required
-          ></textarea>
-
-          <Button
-            type="submit"
-            className="w-full sm:w-auto"
-            disabled={status === "sending"}
-          >
-            <Send size={18} />
-            {status === "sending" ? t.contact.sending : t.contact.button}
-          </Button>
-
-        </form>
-      </div>
+        <Button type="submit" disabled={status === "sending"}>
+          <Send size={18} aria-hidden="true" />
+          {status === "sending" ? t.contact.sending : t.contact.button}
+        </Button>
+      </form>
     </section>
   );
 }

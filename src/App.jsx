@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import Home from "./pages/Home";
+import { useReveal } from "./lib/useReveal";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -34,8 +35,11 @@ function App() {
   }, [language]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
     const lenis = new Lenis({
-      duration: 1.25,
+      anchors: true,
+      duration: 1.1,
       smoothWheel: true,
       touchMultiplier: 2,
     });
@@ -54,6 +58,8 @@ function App() {
       lenis.destroy();
     };
   }, []);
+
+  useReveal(language);
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));

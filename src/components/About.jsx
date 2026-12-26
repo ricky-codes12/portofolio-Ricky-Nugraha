@@ -1,28 +1,16 @@
 import { getTranslations } from "../i18n";
 
 function About({ language }) {
-  const t = getTranslations(language);
+  const { about } = getTranslations(language);
 
   return (
-    <section
-      className="section about"
-      id="about"
-    >
-      <div className="section__title">
-        <p>{t.about.eyebrow}</p>
-        <h2>{t.about.title}</h2>
+    <section className="section about" id="about">
+      <div className="section__head" data-reveal>
+        <h2>{about.title}</h2>
       </div>
-
-      <div className="about__content">
-        <div className="about__card">
-          <h3>{t.about.profileTitle}</h3>
-          <p>{t.about.profileText}</p>
-        </div>
-
-        <div className="about__card">
-          <h3>{t.about.careerTitle}</h3>
-          <p>{t.about.careerText}</p>
-        </div>
+      <div className="about__content" data-reveal>
+        <p>{about.profileText}</p>
+        <p>{about.careerText}</p>
       </div>
     </section>
   );

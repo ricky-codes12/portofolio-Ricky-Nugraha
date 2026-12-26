@@ -5,20 +5,21 @@ function Education({ language }) {
 
   return (
     <section className="section education" id="education" aria-labelledby="education-title">
-      <div className="section__title">
-        <p>{education.eyebrow}</p>
+      <div className="section__head" data-reveal>
         <h2 id="education-title">{education.title}</h2>
       </div>
-      <div className="education__grid">
+      <div className="education__groups">
         {education.groups.map((group) => (
-          <div className="education__group" key={group.title}>
+          <div key={group.title} data-reveal>
             <h3>{group.title}</h3>
-            <ul>
+            <ul className="record-list">
               {group.items.map((item) => (
                 <li key={item.institution}>
-                  <span className="education__period">{item.period}</span>
-                  <h4>{item.institution}</h4>
-                  <p>{item.detail}</p>
+                  <div>
+                    <strong>{item.institution}</strong>
+                    <span>{item.detail}</span>
+                  </div>
+                  <span className="record-list__date">{item.period}</span>
                 </li>
               ))}
             </ul>

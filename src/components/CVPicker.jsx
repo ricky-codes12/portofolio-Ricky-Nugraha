@@ -3,8 +3,9 @@ import { ChevronDown, Download, FileText } from "lucide-react";
 import { CV_OPTIONS } from "../lib/cv";
 import { Button } from "./ui/button";
 
-export default function CVPicker({ label, download = false }) {
+export default function CVPicker({ label, downloadLabel }) {
   const pickerRef = useRef(null);
+  const close = () => pickerRef.current?.removeAttribute("open");
 
   useEffect(() => {
     const closeOutside = (event) => {
@@ -27,35 +28,41 @@ export default function CVPicker({ label, download = false }) {
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
-          pickerRef.current.removeAttribute("open");
+          close();
           pickerRef.current.querySelector("summary").focus();
         }
       }}
     >
-      <Button
-        as="summary"
-        variant="outline"
-        className={`hero__button cv-picker__trigger${download ? " cv-picker__trigger--download" : ""}`}
-      >
-        {download ? <Download size={18} /> : <FileText size={18} />}
+      <Button as="summary" variant="outline" className="cv-picker__trigger">
+        <FileText size={18} aria-hidden="true" />
         {label}
-        <ChevronDown className="cv-picker__chevron" size={16} />
+        <ChevronDown className="cv-picker__chevron" size={16} aria-hidden="true" />
       </Button>
       <div className="cv-picker__options">
         {CV_OPTIONS.map((cv) => (
-          <a
-            key={cv.language}
-            href={cv.url}
-            hrefLang={cv.language}
-            download={download ? cv.filename : undefined}
-            target={download ? undefined : "_blank"}
-            rel={download ? undefined : "noreferrer"}
-            aria-label={`${label} · ${cv.label} (PDF)`}
-            onClick={() => pickerRef.current.removeAttribute("open")}
-          >
-            <span>{cv.label}</span>
-            <span className="cv-picker__format">PDF</span>
-          </a>
+          <div className="cv-picker__option" key={cv.language}>
+            <a
+              href={cv.url}
+              hrefLang={cv.language}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${label} · ${cv.label} (PDF)`}
+              onClick={close}
+            >
+              {cv.label}
+            </a>
+            <a
+              className="cv-picker__download"
+              href={cv.url}
+              hrefLang={cv.language}
+              download={cv.filename}
+              aria-label={`${downloadLabel} · ${cv.label} (PDF)`}
+              title={downloadLabel}
+              onClick={close}
+            >
+              <Download size={18} aria-hidden="true" />
+            </a>
+          </div>
         ))}
       </div>
     </details>

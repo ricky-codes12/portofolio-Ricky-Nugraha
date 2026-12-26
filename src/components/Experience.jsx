@@ -1,34 +1,54 @@
+import { ChevronDown } from "lucide-react";
+import { getPortfolioCopy } from "../data/portfolio-copy";
 import { getTranslations } from "../i18n";
+
+const getPoints = (item) => item.points || item.desc.split(/(?<=[.!?])\s+|(?<=。)/u).filter(Boolean);
+
+function Points({ items }) {
+  return <ul className="job__points">{items.map((point) => <li key={point}>{point}</li>)}</ul>;
+}
 
 function Experience({ language }) {
   const t = getTranslations(language);
+  const { more } = getPortfolioCopy(language);
+  // Source data runs oldest first; recruiters need the current role first.
+  const jobs = [...t.experience.items].reverse();
 
   return (
     <section className="section experience" id="experience">
-      <div className="section__title">
-        <p>{t.experience.eyebrow}</p>
-        <h2>{t.experience.title}</h2>
+      <div className="section__head" data-reveal>
+        <h2>{t.nav.experience}</h2>
       </div>
 
-      <ul className="experience__list">
-        {t.experience.items.map((item) => (
-          <li className="experience__item" key={`${item.period}-${item.role}`}>
-            <article className="experience__card">
-              <div className="experience__meta">
-                <span className="experience__period">{item.period}</span>
-                <p className="experience__company">{item.company}</p>
-              </div>
+      <ol className="experience__list">
+        {jobs.map((job, index) => {
+          const points = getPoints(job);
+          const visible = index === 0 ? 3 : 2;
+          const rest = points.slice(visible);
 
-              <div className="experience__content">
-                <h3>{item.role}</h3>
-                <ul className="experience__responsibilities">
-                  {(item.points || item.desc.split(/(?<=[.!?])\s+|(?<=。)/u).filter(Boolean)).map((point) => <li key={point}>{point}</li>)}
-                </ul>
+          return (
+            <li className={`job${index === 0 ? " job--current" : ""}`} key={`${job.period}-${job.role}`} data-reveal>
+              <div className="job__meta">
+                <span>{job.period}</span>
+                <span>{job.company}</span>
               </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+              <div className="job__content">
+                <h3>{job.role}</h3>
+                <Points items={points.slice(0, visible)} />
+                {rest.length ? (
+                  <details className="job__more">
+                    <summary aria-label={`${more}: ${job.role}`}>
+                      {more}
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <Points items={rest} />
+                  </details>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

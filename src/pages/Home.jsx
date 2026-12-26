@@ -22,9 +22,9 @@ function Home({ theme, onToggleTheme, language, onChangeLanguage }) {
       <main>
         <Hero language={language} />
         <Projects language={language} />
-        <About language={language} />
-        <Skills language={language} />
         <Experience language={language} />
+        <Skills language={language} />
+        <About language={language} />
         <Education language={language} />
         <Certificates language={language} />
         <Contact language={language} />

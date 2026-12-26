@@ -65,20 +65,18 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
   }, []);
 
   const menus = [
-    { name: t.nav.home, link: "#home" },
     { name: t.nav.projects, link: "#projects" },
-    { name: t.nav.about, link: "#about" },
-    { name: t.nav.skills, link: "#skills" },
     { name: t.nav.experience, link: "#experience" },
-    { name: t.nav.certificates, link: "#certificates" },
+    { name: t.nav.skills, link: "#skills" },
+    { name: t.nav.about, link: "#about" },
     { name: t.nav.contact, link: "#contact" },
   ];
 
   return (
     <header className="navbar">
-      <div className="navbar__logo">
-        Ricky<span>.</span>
-      </div>
+      <a className="navbar__logo" href="#home" aria-label={t.nav.home}>
+        Ricky Nugraha
+      </a>
 
       <nav className={open ? "navbar__menu active" : "navbar__menu"}>
         {menus.map((menu) => (
@@ -136,7 +134,6 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
           onClick={onToggleTheme}
         >
           {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          <span>{theme === "dark" ? t.nav.light : t.nav.dark}</span>
         </button>
 
         <button

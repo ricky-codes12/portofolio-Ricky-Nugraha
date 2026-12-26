@@ -4,42 +4,42 @@ const projects = [
   {
     id: 'sensor', title: 'Hexa.Sensor', tech: ['Go', 'SvelteKit', 'TypeScript', 'PostgreSQL', 'PostGIS', 'IoT'], photos: [
       {
-            "src": "/projects/hexa/hexa-sensor-live-map.png",
+            "src": "/projects/hexa/hexa-sensor-live-map.webp",
             "caption": {
                   "id": "Pemantauan lokasi dan status perangkat pada peta Live, dilengkapi filter serta informasi alarm dan geofence.",
                   "en": "Live map for device locations and status, with filters, alarms, and geofence information."
             }
       },
       {
-            "src": "/projects/hexa/hexa-sensor-alarms.png",
+            "src": "/projects/hexa/hexa-sensor-alarms.webp",
             "caption": {
                   "id": "Daftar alarm dari aturan pemantauan, beserta kondisi aktif, status penyelesaian, dan pengakuan alarm.",
                   "en": "Monitoring rule alarms showing active or cleared conditions and acknowledgement status."
             }
       },
       {
-            "src": "/projects/hexa/hexa-sensor-pipeline.png",
+            "src": "/projects/hexa/hexa-sensor-pipeline.webp",
             "caption": {
                   "id": "Visualisasi pipeline telemetri dari sumber perangkat melalui node pemrosesan dan aturan penyimpanan menuju history, Live, dan penerusan data.",
                   "en": "Telemetry pipeline from device sources through processing nodes and storage rules to history, Live, and forwarding outputs."
             }
       },
       {
-            "src": "/projects/hexa/hexa-sensor-device-values.png",
+            "src": "/projects/hexa/hexa-sensor-device-values.webp",
             "caption": {
                   "id": "Grafik historis kecepatan GNSS perangkat dengan pilihan rentang waktu dan field telemetri.",
                   "en": "Historical device GNSS speed chart with time range and telemetry field selection."
             }
       },
       {
-            "src": "/projects/hexa/hexa-sensor-device-live.png",
+            "src": "/projects/hexa/hexa-sensor-device-live.webp",
             "caption": {
                   "id": "Detail Live perangkat dengan telemetri terbaru, inspeksi payload, keputusan penyimpanan, posisi, dan peristiwa geofence.",
                   "en": "Device Live details with recent telemetry, payload inspection, storage decisions, position, and geofence events."
             }
       },
       {
-            "src": "/projects/hexa/hexa-sensor-rejected-records.png",
+            "src": "/projects/hexa/hexa-sensor-rejected-records.webp",
             "caption": {
                   "id": "Daftar record yang ditolak beserta sumber, identitas perangkat, alasan penolakan, dan tindakan penanganan.",
                   "en": "Rejected records showing sources, device identities, rejection reasons, and follow-up actions."
@@ -52,63 +52,63 @@ const projects = [
   {
     id: 'simulator', title: 'Hexa.Simulator', tech: ['Go', 'Svelte', 'PostgreSQL', 'MQTT', 'Teltonika TCP', 'HTTP'], photos: [
       {
-            "src": "/projects/hexa/hexa-simulator-dashboard.png",
+            "src": "/projects/hexa/hexa-simulator-dashboard.webp",
             "caption": {
                   "id": "Dashboard ringkasan perangkat virtual, status pelaporan, koneksi protokol, dan riwayat pengiriman data.",
                   "en": "Dashboard summarizing virtual devices, reporting status, protocol connections, and delivery history."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-sign-in.png",
+            "src": "/projects/hexa/hexa-simulator-sign-in.webp",
             "caption": {
                   "id": "Halaman masuk Hexa.Simulator untuk mengakses workspace simulasi perangkat.",
                   "en": "Hexa.Simulator sign-in screen for accessing the device simulation workspace."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-devices.png",
+            "src": "/projects/hexa/hexa-simulator-devices.webp",
             "caption": {
                   "id": "Inventaris perangkat virtual dengan pencarian serta filter profil, status, dan koneksi.",
                   "en": "Virtual device inventory with search and filters for profile, status, and connection."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-device-profiles.png",
+            "src": "/projects/hexa/hexa-simulator-device-profiles.webp",
             "caption": {
                   "id": "Profil perangkat GPS dan sensor, termasuk template bawaan serta profil sensor kustom.",
                   "en": "GPS tracker and sensor profiles, including built-in templates and custom sensor profiles."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-load-testing.png",
+            "src": "/projects/hexa/hexa-simulator-load-testing.webp",
             "caption": {
                   "id": "Konfigurasi pengujian beban telemetri dan pembuatan perangkat secara massal.",
                   "en": "Telemetry load test configuration and bulk device creation."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-connections.png",
+            "src": "/projects/hexa/hexa-simulator-connections.webp",
             "caption": {
                   "id": "Pengelolaan profil koneksi MQTT, TCP Teltonika, dan HTTP push untuk integrasi dengan Hexa.Sensor.",
                   "en": "MQTT, Teltonika TCP, and HTTP push connection profiles for integration with Hexa.Sensor."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-scenarios.png",
+            "src": "/projects/hexa/hexa-simulator-scenarios.webp",
             "caption": {
                   "id": "Pengaturan skenario perangkat, termasuk kecepatan berlebih, kehilangan sinyal, gangguan daya, dan kondisi idle.",
                   "en": "Device scenario controls including overspeed, signal loss, power interruption, and idle behavior."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-live-logs.png",
+            "src": "/projects/hexa/hexa-simulator-live-logs.webp",
             "caption": {
                   "id": "Log runtime perangkat yang menampilkan pembangkitan telemetri dan hasil pengiriman data.",
                   "en": "Device runtime logs showing telemetry generation and data delivery outcomes."
             }
       },
       {
-            "src": "/projects/hexa/hexa-simulator-device-detail.png",
+            "src": "/projects/hexa/hexa-simulator-device-detail.webp",
             "caption": {
                   "id": "Detail perangkat dengan status runtime, telemetri terbaru, koneksi, dan lokasi tracker.",
                   "en": "Device details showing runtime status, latest telemetry, connection, and tracker location."
@@ -122,7 +122,7 @@ const projects = [
     id: 'chat-live', title: 'Hexa Chat Live', tech: ['Svelte', 'Go', 'PostgreSQL', 'REST API', 'Hexa.AI'],
     photos: [
       {
-        src: '/projects/hexa/hexa-chat-workspace.png',
+        src: '/projects/hexa/hexa-chat-workspace.webp',
         caption: {
           id: 'Workspace Hexa Chat dengan navigasi percakapan dan status penyiapan koneksi PostgreSQL serta Hexa.AI.',
           en: 'Hexa Chat workspace with conversation navigation and PostgreSQL and Hexa.AI connection setup status.',
@@ -131,7 +131,7 @@ const projects = [
         },
       },
       {
-        src: '/projects/hexa/hexa-chat-integration.png',
+        src: '/projects/hexa/hexa-chat-integration.webp',
         caption: {
           id: 'Panel konfigurasi integrasi Hexa.AI melalui backend, mencakup alamat runtime, identitas konsumen, API key, dan batas token.',
           en: 'Server-side Hexa.AI integration settings for the runtime address, consumer identity, API key, and token limit.',
@@ -146,42 +146,42 @@ const projects = [
   {
     id: 'ai', title: 'Hexa.AI v1 & v2', tech: ['AI Integration', 'Go', 'SvelteKit', 'TypeScript', 'Docker'], photos: [
       {
-            "src": "/projects/hexa/hexa-ai-overview.png",
+            "src": "/projects/hexa/hexa-ai-overview.webp",
             "caption": {
                   "id": "Overview Hexa.AI dengan status workspace, rekomendasi tindakan, serta peta modul platform AI.",
                   "en": "Hexa.AI overview showing workspace status, recommended actions, and platform modules."
             }
       },
       {
-            "src": "/projects/hexa/hexa-ai-provider-registry.png",
+            "src": "/projects/hexa/hexa-ai-provider-registry.webp",
             "caption": {
                   "id": "Provider Registry untuk mengelola endpoint penyedia layanan inferensi AI, termasuk koneksi Ollama.",
                   "en": "Provider Registry for managing AI inference provider endpoints, including an Ollama connection."
             }
       },
       {
-            "src": "/projects/hexa/hexa-ai-model-registry.png",
+            "src": "/projects/hexa/hexa-ai-model-registry.webp",
             "caption": {
                   "id": "Katalog model pada Model Foundry yang menampilkan identitas model, status aktif, dan rilis yang tersedia.",
                   "en": "Model Foundry catalogue showing model identities, active status, and available releases."
             }
       },
       {
-            "src": "/projects/hexa/hexa-ai-model-detail.png",
+            "src": "/projects/hexa/hexa-ai-model-detail.webp",
             "caption": {
                   "id": "Detail model dengan alur revisi, pengujian kualitas, rilis, dan metadata model.",
                   "en": "Model details showing revision lifecycle, quality testing, releases, and model metadata."
             }
       },
       {
-            "src": "/projects/hexa/hexa-ai-prompt-registry.png",
+            "src": "/projects/hexa/hexa-ai-prompt-registry.webp",
             "caption": {
                   "id": "Prompt Registry untuk mengelola template prompt, revisi, dan status rilis.",
                   "en": "Prompt Registry for managing prompt templates, revisions, and release status."
             }
       },
       {
-            "src": "/projects/hexa/hexa-ai-monitoring.png",
+            "src": "/projects/hexa/hexa-ai-monitoring.webp",
             "caption": {
                   "id": "Monitoring kesehatan komponen Hexa.AI, status dependensi, metrik layanan, dan telemetri node runtime.",
                   "en": "Health monitoring for Hexa.AI components, dependency status, service metrics, and runtime node telemetry."
@@ -194,21 +194,21 @@ const projects = [
   {
     id: 'rag-finetuning', title: 'RAG & Fine-tuning LLM', tech: ['RAG', 'Fine-tuning', 'LLM Evaluation', 'SLIK'], photos: [
       {
-            "src": "/projects/hexa/hexa-finetuning-slik-audit.png",
+            "src": "/projects/hexa/hexa-finetuning-slik-audit.webp",
             "caption": {
                   "id": "Halaman SLIK Audit dengan akses ke persiapan audit, fieldwork, laporan, dan analitik.",
                   "en": "SLIK Audit workspace with audit preparation, fieldwork, reporting, and analytics."
             }
       },
       {
-            "src": "/projects/hexa/hexa-finetuning-audit-reports.png",
+            "src": "/projects/hexa/hexa-finetuning-audit-reports.webp",
             "caption": {
                   "id": "Daftar proyek Audit Report dengan status hasil laporan yang telah dibuat.",
                   "en": "Audit Report project list showing generated report status."
             }
       },
       {
-            "src": "/projects/hexa/hexa-finetuning-audit-report-detail.png",
+            "src": "/projects/hexa/hexa-finetuning-audit-report-detail.webp",
             "caption": {
                   "id": "Detail proyek laporan SLIK dengan sumber dokumen RHA AI, pilihan workflow, dan instruksi penyusunan laporan.",
                   "en": "SLIK report project details with RHA AI source documents, workflow selection, and report generation instructions."

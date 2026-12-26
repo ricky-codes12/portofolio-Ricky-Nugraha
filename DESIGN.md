@@ -4,16 +4,16 @@
 Help recruiters assess Ricky's application development work quickly, with clear ownership and real application screenshots. Position the profile around React, full-stack development and AI integration.
 
 ## Visual direction
-Preserve the established dark and light themes, existing typography, cyan/violet accents and rounded surfaces. Keep the hero compact and let project screenshots provide the visual emphasis. Avoid decorative counters and unsupported claims.
+One cyan accent on deep blue-green neutrals, in dark and light themes. Type is Schibsted Grotesk (self-hosted, OFL) with system fallbacks for Chinese and Arabic. The oversized name and full-width project screenshots carry the emphasis; other sections use rules and spacing instead of cards. Avoid decorative counters and unsupported claims.
 
 ## Tokens and ownership
-`src/styles/main.scss` owns the existing CSS variables, fonts, theme selectors and shared surfaces. `src/styles/portfolio-refresh.scss` contains the scoped refresh mixin, included after the base rules. Use `--ink`, `--muted`, `--line`, `--brand-strong`, `--panel-solid`, `--soft` and `--tint` rather than creating a second palette. Existing Button, Badge, CVPicker and ProjectDetails components remain canonical.
+`src/styles/main.scss` owns fonts, colour tokens, the chat, the toast and the project dialog. `src/styles/sections.scss` owns page layout and sections. Use `--ink`, `--muted`, `--line`, `--brand`, `--brand-strong`, `--panel-solid` and `--soft` rather than creating a second palette.
 
 ## Layout and content
-Order: hero, selected projects, project catalogue, about, skills, experience, education, certificates, contact. Lead with Warga BNH (personal) and Hexa.Simulator (company); distinguish ownership in text. Link screenshots to actual images and simulator details to the existing gallery dialog. Keep the full project catalogue available in a labelled native disclosure below selected work, collapsed initially to avoid repeating featured projects. Keep the mobile chat launcher compact with its existing accessible name.
+Order: hero, featured projects, project list, experience, skills, about, education, certificates, contact. Feature Warga BNH (personal) and Hexa.Simulator (company); distinguish ownership in text. Every project opens the same details dialog. Experience runs newest first, with extra points behind a native disclosure. Store screenshots as WebP.
 
 ## Interaction and accessibility
-Native links for navigation, buttons for dialogs. Preserve visible keyboard focus, Escape behavior and labelled controls. Collapse project columns to one on phones. Respect reduced motion in hero entrance effects and avoid perpetual hero animation. Support Indonesian, English, Chinese and Arabic, including RTL layout.
+Native links for navigation, buttons for dialogs. Preserve visible keyboard focus, Escape behavior and labelled controls. Motion is the hero entrance, one-time scroll reveals (`src/lib/useReveal.js`) and small hover responses; all of it is off under reduced motion. Support Indonesian, English, Chinese and Arabic, including RTL layout.
 
 ## CV constraint
 The October 25 CV PDFs, public filenames, cache versions, CVPicker behavior and chat download actions are preserved by this refresh. Do not rewrite CV contents as part of visual changes.

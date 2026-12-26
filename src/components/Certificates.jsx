@@ -1,54 +1,27 @@
-import {
-  Award,
-  BadgeCheck,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "../i18n";
 
 function Certificates({ language }) {
-  const t = getTranslations(language);
+  const { certificates, nav } = getTranslations(language);
 
   return (
-    <section
-      className="section certificates"
-      id="certificates"
-    >
-      <div className="section__title">
-        <p>{t.certificates.eyebrow}</p>
-        <h2>{t.certificates.title}</h2>
+    <section className="section certificates" id="certificates">
+      <div className="section__head" data-reveal>
+        <h2>{nav.certificates}</h2>
       </div>
-
-      <div className="certificates__grid">
-        {t.certificates.items.map((certificate) => (
-          <article
-            className="certificates__card"
-            key={certificate.title}
-          >
-            <div className="certificates__icon">
-              <Award size={24} />
-            </div>
-
-            <div className="certificates__body">
-              <span>{certificate.category}</span>
-              <h3>{certificate.title}</h3>
-              <p>
-                {certificate.issuer} / {certificate.year}
-              </p>
-            </div>
-
-            <a
-              href={certificate.url || "#"}
-              target={certificate.url ? "_blank" : undefined}
-              rel={certificate.url ? "noreferrer" : undefined}
-              aria-label={`${t.certificates.verified} ${certificate.title}`}
-            >
-              <BadgeCheck size={18} />
-              {t.certificates.verified}
-              <ExternalLink size={16} />
+      <ul className="record-list record-list--links" data-reveal>
+        {certificates.items.map((certificate) => (
+          <li key={certificate.title}>
+            <a href={certificate.url} target="_blank" rel="noreferrer">
+              <div>
+                <strong>{certificate.title}</strong>
+                <span>{certificate.issuer}, {certificate.year}</span>
+              </div>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -191,7 +191,7 @@ function PortfolioChat({ language }) {
             <button type="button" onClick={() => setOpen(false)} aria-label={ui.close}><X size={20} /></button>
           </div>
 
-          <div className="portfolio-chat__messages" ref={messagesRef} aria-live="polite">
+          <div className="portfolio-chat__messages" data-lenis-prevent ref={messagesRef} aria-live="polite">
             {messages.map((message, index) => (
               <div className={`portfolio-chat__message portfolio-chat__message--${message.role}`} key={`${message.role}-${index}`}>
                 {message.text}

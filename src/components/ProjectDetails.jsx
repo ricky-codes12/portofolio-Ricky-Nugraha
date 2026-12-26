@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Download, ExternalLink, FileText, ImageOff, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, Code2, Download, ExternalLink, FileText, ImageOff, X, ZoomIn } from 'lucide-react';
 import { Badge } from './ui/badge';
 
 function ProjectDetails({ project, copy, language, onClose }) {
@@ -20,14 +20,14 @@ function ProjectDetails({ project, copy, language, onClose }) {
   const caption = (item) => typeof item.caption === 'string' ? item.caption : item.caption?.[language] || item.caption?.en || project.title;
 
   return (
-    <dialog className="project-details" ref={dialogRef} aria-labelledby="project-details-title" onClose={(event) => { if (!event.currentTarget.open) onClose(); }} onClick={(event) => {
+    <dialog className="project-details" data-lenis-prevent ref={dialogRef} aria-labelledby="project-details-title" onClose={(event) => { if (!event.currentTarget.open) onClose(); }} onClick={(event) => {
       if (event.target === event.currentTarget) {
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.currentTarget.close();
       }
     }}>
       <div className="project-details__heading">
-        <div><span className="project-details__eyebrow">{copy.company}</span><h2 id="project-details-title">{project.title}</h2></div>
+        <div><span className="project-details__eyebrow">{project.label}</span><h2 id="project-details-title">{project.title}</h2></div>
         <button type="button" className="project-details__close" aria-label={copy.close} onClick={() => dialogRef.current.close()} autoFocus><X size={22} /></button>
       </div>
       {photo ? (
@@ -39,9 +39,16 @@ function ProjectDetails({ project, copy, language, onClose }) {
         <>
           <p className="project-details__description">{project.desc}</p>
           <dl className="project-details__facts">
-            <div><dt>{copy.role}</dt><dd>{project.role}</dd></div>
+            {project.role ? <div><dt>{copy.role}</dt><dd>{project.role}</dd></div> : null}
             <div><dt>{copy.contribution}</dt><dd>{project.contribution}</dd></div>
+            {project.outcome ? <div><dt>{copy.outcome}</dt><dd>{project.outcome}</dd></div> : null}
           </dl>
+          {project.demoUrl || project.codeUrl ? (
+            <div className="project-documents__links project-details__links">
+              {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noreferrer"><ExternalLink size={16} />{copy.demo}</a> : null}
+              {project.codeUrl ? <a href={project.codeUrl} target="_blank" rel="noreferrer"><Code2 size={16} />{copy.code}</a> : null}
+            </div>
+          ) : null}
           <h3>{copy.technology}</h3>
           <div className="project-details__tech">{project.tech.map(item => <Badge key={item} variant="outline">{item}</Badge>)}</div>
           {project.documents?.length ? (
