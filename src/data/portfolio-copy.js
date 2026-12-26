@@ -1,8 +1,8 @@
 const content = {
   id: {
     label: "React · Full-stack · Integrasi AI",
-    role: "Application Developer",
-    description: "Saya membangun aplikasi dari antarmuka hingga deployment. Mulai dari pendataan warga dengan OCR lokal, simulator IoT, sampai integrasi AI untuk kebutuhan bisnis.",
+    role: "Full-Stack Software Engineer",
+    description: "Saya mengembangkan aplikasi full-stack, platform IoT, dan integrasi AI. Fokus saya mencakup pengembangan produk, otomatisasi pengujian, keamanan aplikasi, serta deployment.",
     focus: "Web development & integrasi AI",
     delivery: "Frontend, backend, sampai deployment",
     catalogue: "Jelajahi semua proyek", catalogueHint: "Proyek perusahaan, pribadi, dan eksplorasi lainnya",
@@ -16,8 +16,8 @@ const content = {
   },
   en: {
     label: "React · Full-stack · AI integration",
-    role: "Application Developer",
-    description: "I build applications from interface to deployment. My work spans resident management with local OCR, IoT simulation, and AI integrations for business workflows.",
+    role: "Full-Stack Software Engineer",
+    description: "I develop full-stack applications, IoT platforms, and AI integrations, with a focus on product engineering, automated testing, application security, and deployment.",
     focus: "Web development & AI integration",
     delivery: "Frontend, backend, through deployment",
     catalogue: "Explore all projects", catalogueHint: "Company projects, personal work, and other explorations",
@@ -30,7 +30,7 @@ const content = {
     simulator: "GPS and IoT device simulation for testing telemetry, connection loss, and device recovery.",
   },
   zh: {
-    label: "React · 全栈开发 · AI 集成", role: "应用开发工程师",
+    label: "React · 全栈开发 · AI 集成", role: "全栈软件工程师",
     description: "我负责从界面到部署的应用开发，包括使用本地 OCR 的居民管理系统、物联网模拟器以及面向业务流程的 AI 集成。",
     focus: "Web 开发与 AI 集成", delivery: "前端、后端与部署",
     catalogue: "浏览所有项目", catalogueHint: "企业项目、个人作品与其他探索",
@@ -40,7 +40,7 @@ const content = {
     simulator: "GPS 与物联网设备模拟器，用于测试遥测、连接中断和设备恢复。",
   },
   ar: {
-    label: "React · تطوير متكامل · تكامل الذكاء الاصطناعي", role: "مطوّر تطبيقات",
+    label: "React · تطوير متكامل · تكامل الذكاء الاصطناعي", role: "مهندس برمجيات متكامل",
     description: "أبني التطبيقات من الواجهة إلى النشر، من إدارة السكان باستخدام قراءة الهوية محلياً إلى محاكاة إنترنت الأشياء وتكامل الذكاء الاصطناعي للأعمال.",
     focus: "تطوير الويب وتكامل الذكاء الاصطناعي", delivery: "الواجهة والخادم وصولاً إلى النشر",
     catalogue: "استكشف جميع المشاريع", catalogueHint: "مشاريع الشركات والأعمال الشخصية والتجارب الأخرى",
