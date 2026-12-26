@@ -35,7 +35,7 @@ function Hero({ language }) {
       </h1>
 
       <div className="hero__photo">
-        <img src={profile} alt="Ricky Nugraha" width="650" height="812" fetchPriority="high" />
+        <img src={profile} alt="Ricky Nugraha" width="1200" height="1600" fetchPriority="high" />
       </div>
 
       <div className="hero__intro">
