@@ -55,7 +55,7 @@ function Projects({ language }) {
   const others = [
     ...company.filter((project) => project !== simulator),
     ...t.projects.projects.map((project) =>
-      toPersonalProject({ ...project, codeUrl: project.codeUrl ?? "https://github.com/ricky-codes12" }, copy.personal),
+      toPersonalProject(project, copy.personal),
     ),
   ];
 
@@ -104,7 +104,7 @@ function Projects({ language }) {
         <ProjectDetails
           key={selected.id}
           project={selected}
-          copy={{ ...copy, outcome: t.projects.outcomeLabel, code: t.projects.code, demo: t.projects.demo }}
+          copy={{ ...copy, outcome: t.projects.outcomeLabel, demo: t.projects.demo }}
           language={language}
           onClose={() => setSelected(null)}
         />

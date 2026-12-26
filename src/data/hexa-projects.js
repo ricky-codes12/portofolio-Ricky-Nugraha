@@ -215,12 +215,6 @@ const projects = [
             }
       }
 ],
-    documents: [{
-      title: { id: 'Laporan Hasil Audit SLIK', en: 'SLIK Audit Report' },
-      description: { id: 'Dokumen laporan hasil audit sebagai dokumentasi use case SLIK.', en: 'Audit report documenting the SLIK use case.' },
-      pdf: '/projects/hexa/documents/laporan-hasil-audit-slik.pdf',
-      docx: '/projects/hexa/documents/laporan-hasil-audit-slik.docx',
-    }],
     idContent: { type: 'Eksperimen AI', role: 'Eksperimen & evaluasi', desc: 'Eksperimen RAG dan fine-tuning untuk mengevaluasi kualitas respons LLM pada data SLIK.', contribution: 'Melakukan eksperimen menggunakan dataset berukuran 500 hingga 100.000 data untuk mengevaluasi kualitas respons model.', evidence: 'Konfigurasi eksperimen, proses pelatihan, atau perbandingan hasil evaluasi yang telah disamarkan.' },
     enContent: { type: 'AI experiments', role: 'Experimentation & evaluation', desc: 'RAG and fine-tuning experiments evaluating LLM response quality with SLIK data.', contribution: 'Conducted experiments with datasets ranging from 500 to 100,000 records to evaluate model response quality.', evidence: 'Experiment configuration, training progress, or anonymized evaluation comparisons.' },
   },

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Code2, Download, ExternalLink, FileText, ImageOff, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, FileText, ImageOff, X, ZoomIn } from 'lucide-react';
 import { Badge } from './ui/badge';
 
 function ProjectDetails({ project, copy, language, onClose }) {
@@ -43,10 +43,9 @@ function ProjectDetails({ project, copy, language, onClose }) {
             <div><dt>{copy.contribution}</dt><dd>{project.contribution}</dd></div>
             {project.outcome ? <div><dt>{copy.outcome}</dt><dd>{project.outcome}</dd></div> : null}
           </dl>
-          {project.demoUrl || project.codeUrl ? (
+          {project.demoUrl ? (
             <div className="project-documents__links project-details__links">
-              {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noreferrer"><ExternalLink size={16} />{copy.demo}</a> : null}
-              {project.codeUrl ? <a href={project.codeUrl} target="_blank" rel="noreferrer"><Code2 size={16} />{copy.code}</a> : null}
+              <a href={project.demoUrl} target="_blank" rel="noreferrer"><ExternalLink size={16} />{copy.demo}</a>
             </div>
           ) : null}
           <h3>{copy.technology}</h3>

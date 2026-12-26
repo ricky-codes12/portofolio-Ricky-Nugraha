@@ -385,8 +385,7 @@ export const translations = {
       eyebrow: "Hubungi Saya",
       title: "Contact",
       leadBold: "Siap diskusi project atau peluang kerja.",
-      leadText:
-        "Saya terbuka untuk kebutuhan website, dashboard, otomasi data, dan support teknis harian.",
+      leadText: "Saya terbuka untuk posisi full-stack, proyek web, dan integrasi AI.",
       defaultName: "Pengunjung portfolio",
       subject: "Pertanyaan dari",
       bodyStart: "Halo Ricky,\n\n",
@@ -804,8 +803,7 @@ export const translations = {
       eyebrow: "Contact",
       title: "Contact",
       leadBold: "Open to discussing projects and job opportunities.",
-      leadText:
-        "I’m available for website projects, dashboards, data automation, and daily technical support.",
+      leadText: "I'm open to full-stack roles, web projects, and AI integration work.",
       defaultName: "Portfolio visitor",
       subject: "Portfolio inquiry from",
       bodyStart: "Hello Ricky,\n\n",
