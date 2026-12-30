@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { Check, ChevronDown, Moon, Sun } from "lucide-react";
 import { getTranslations } from "../i18n";
 
 function LanguageFlag({ language }) {
@@ -64,6 +64,13 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
     return () => document.removeEventListener("pointerdown", closeLanguageMenu);
   }, []);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
   const menus = [
     { name: t.nav.projects, link: "#projects" },
     { name: t.nav.experience, link: "#experience" },
@@ -79,10 +86,11 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
       </a>
 
       <nav className={open ? "navbar__menu active" : "navbar__menu"}>
-        {menus.map((menu) => (
+        {menus.map((menu, index) => (
           <a
             key={menu.name}
             href={menu.link}
+            style={{ "--i": index }}
             onClick={() => setOpen(false)}
           >
             {menu.name}
@@ -143,7 +151,7 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          <span className="burger" aria-hidden="true"><span /><span /><span /></span>
         </button>
       </div>
     </header>

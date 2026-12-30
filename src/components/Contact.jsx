@@ -1,20 +1,25 @@
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   Send,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "emailjs-com";
 
 import { getTranslations } from "../i18n";
 import { EMAIL, WHATSAPP_URL } from "../lib/socials";
+import { createFlight, FLIGHT_MS } from "../lib/flight";
+import PlaneFlight from "./PlaneFlight";
 import { Button } from "./ui/button";
 
 function Contact({ language }) {
   const t = getTranslations(language);
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
+  const [flight, setFlight] = useState(null);
+  const sendButton = useRef(null);
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -47,6 +52,11 @@ function Contact({ language }) {
     const email = formData.get("email") || "";
     const userMessage = formData.get("message") || "";
 
+    const path = createFlight(sendButton.current);
+    // Wait for the plane to leave before reporting the result.
+    const departed = new Promise((resolve) => window.setTimeout(resolve, path ? FLIGHT_MS : 0));
+
+    setFlight(path ? { path, returning: false } : null);
     setStatus("sending");
     setMessage("");
 
@@ -63,12 +73,17 @@ function Contact({ language }) {
         },
         publicKey,
       );
+      await departed;
 
       setStatus("success");
       setMessage(t.contact.statusSuccess);
       form.reset();
     } catch (error) {
       console.error("EmailJS error", error);
+      await departed;
+      // An undelivered message brings the plane back.
+      const returnPath = createFlight(sendButton.current);
+      setFlight(returnPath ? { path: returnPath, returning: true } : null);
       setStatus("error");
       setMessage(t.contact.statusError);
     }
@@ -120,11 +135,12 @@ function Contact({ language }) {
           <textarea name="message" rows="4" required></textarea>
         </label>
 
-        <Button type="submit" disabled={status === "sending"}>
-          <Send size={18} aria-hidden="true" />
+        <Button ref={sendButton} type="submit" className="contact__send" data-status={status} disabled={status === "sending"}>
+          {status === "success" ? <Check size={18} aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}
           {status === "sending" ? t.contact.sending : t.contact.button}
         </Button>
       </form>
+      {flight ? <PlaneFlight key={String(flight.returning)} {...flight} onDone={() => setFlight(null)} /> : null}
     </section>
   );
 }

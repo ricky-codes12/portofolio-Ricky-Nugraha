@@ -9,6 +9,7 @@ import Education from "../components/Education";
 import Certificates from "../components/Certificates";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import CVParachute from "../components/CVParachute";
 import PortfolioChat from "../components/PortfolioChat";
 
 function Home({ theme, onToggleTheme, language, onChangeLanguage }) {
@@ -32,6 +33,7 @@ function Home({ theme, onToggleTheme, language, onChangeLanguage }) {
         <Contact language={language} />
       </main>
       <Footer language={language} />
+      <CVParachute language={language} />
       <PortfolioChat key={language} language={language} />
     </>
   );
