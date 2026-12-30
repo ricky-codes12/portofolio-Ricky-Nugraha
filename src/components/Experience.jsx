@@ -10,7 +10,7 @@ function Points({ items }) {
 
 function Experience({ language }) {
   const t = getTranslations(language);
-  const { more } = getPortfolioCopy(language);
+  const { more, present } = getPortfolioCopy(language);
   // Source data runs oldest first; recruiters need the current role first.
   const jobs = [...t.experience.items].reverse();
 
@@ -29,7 +29,7 @@ function Experience({ language }) {
           return (
             <li className={`job${index === 0 ? " job--current" : ""}`} key={`${job.period}-${job.role}`} data-reveal>
               <div className="job__meta">
-                <span>{job.period}</span>
+                <span>{job.period.replace("Present", present)}</span>
                 <span>{job.company}</span>
               </div>
               <div className="job__content">

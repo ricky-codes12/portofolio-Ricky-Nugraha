@@ -1,6 +1,16 @@
 const content = {
   id: {
+    present: "Sekarang",
     augwork: {
+      flow: {
+        reply: "Calon pelanggan tertarik",
+        check: "Cek izin agen",
+        allowed: "Diizinkan",
+        refused: "Ditolak",
+        sent: "Jadwal meeting dikirim",
+        sales: "Diteruskan ke tim sales",
+        caption: "Ilustrasi pemeriksaan izin yang saya tambahkan. Ganti pilihannya untuk melihat alurnya.",
+      },
       category: "Platform AI workforce · Proyek perusahaan",
       summary: "Berkontribusi pada AI BDR, agen AI untuk riset prospek, sinyal pembelian, dan balasan calon pelanggan.",
       points: [
@@ -20,7 +30,17 @@ const content = {
     simulator: "Simulator perangkat GPS dan sensor IoT untuk menguji telemetri, koneksi terputus, dan pemulihan perangkat.",
   },
   en: {
+    present: "Present",
     augwork: {
+      flow: {
+        reply: "Prospect is interested",
+        check: "Check agent permission",
+        allowed: "Allowed",
+        refused: "Refused",
+        sent: "Meeting times sent",
+        sales: "Handed to the sales team",
+        caption: "Illustration of the permission check I added. Switch the option to see each path.",
+      },
       category: "AI workforce platform · Company project",
       summary: "Contributing to AI BDR, an AI agent for prospect research, buying signals, and prospect replies.",
       points: [
@@ -40,7 +60,17 @@ const content = {
     simulator: "GPS and IoT device simulation for testing telemetry, connection loss, and device recovery.",
   },
   zh: {
+    present: "至今",
     augwork: {
+      flow: {
+        reply: "潜在客户感兴趣",
+        check: "检查代理权限",
+        allowed: "允许",
+        refused: "拒绝",
+        sent: "发送会议时间",
+        sales: "转交销售团队",
+        caption: "我所添加的权限检查示意图。切换选项可查看不同流程。",
+      },
       category: "AI 劳动力平台 · 企业项目",
       summary: "参与开发 AI BDR：用于潜在客户研究、购买信号和客户回复的 AI 代理。",
       points: [
@@ -58,7 +88,17 @@ const content = {
     simulator: "GPS 与物联网设备模拟器，用于测试遥测、连接中断和设备恢复。",
   },
   ar: {
+    present: "حتى الآن",
     augwork: {
+      flow: {
+        reply: "العميل المحتمل مهتم",
+        check: "فحص صلاحية الوكيل",
+        allowed: "مسموح",
+        refused: "مرفوض",
+        sent: "إرسال مواعيد الاجتماع",
+        sales: "تحويل إلى فريق المبيعات",
+        caption: "رسم توضيحي لفحص الصلاحيات الذي أضفته. بدّل الخيار لرؤية كل مسار.",
+      },
       category: "منصة قوى عاملة بالذكاء الاصطناعي · مشروع شركة",
       summary: "أساهم في تطوير AI BDR، وهو وكيل ذكاء اصطناعي للبحث عن العملاء المحتملين وإشارات الشراء والردود.",
       points: [

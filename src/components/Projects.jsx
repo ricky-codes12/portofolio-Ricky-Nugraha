@@ -4,6 +4,7 @@ import { getHexaProjects, getProjectCopy } from "../data/hexa-projects";
 import { getPortfolioCopy } from "../data/portfolio-copy";
 import { getWargaBNHProject } from "../data/warga-bnh";
 import { getTranslations } from "../i18n";
+import AugworkFlow from "./AugworkFlow";
 import ProjectDetails from "./ProjectDetails";
 
 const projectImages = {
@@ -67,6 +68,7 @@ function Projects({ language }) {
       </div>
 
       <article className="featured">
+        <AugworkFlow copy={intro.augwork.flow} />
         <div className="featured__body" data-reveal>
           <div><h3>AugWork</h3><p className="featured__category">{intro.augwork.category}</p></div>
           <div>
