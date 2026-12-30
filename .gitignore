@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tailored CVs, built by scripts/generate-cv.mjs
+cv-variants/

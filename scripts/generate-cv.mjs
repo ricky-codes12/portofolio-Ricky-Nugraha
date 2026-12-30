@@ -2,11 +2,11 @@
 // Requires Chrome or Chromium: CHROME=/path/to/chrome node scripts/generate-cv.mjs
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { cvContent } from './cv-content.mjs';
+import { cvContent, cvVariants } from './cv-content.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const chrome = process.env.CHROME || 'google-chrome';
@@ -97,16 +97,23 @@ ${cv.projects.map((project) => `<div class="band"><div class="label"><h3>${esc(p
 const work = await mkdtemp(join(tmpdir(), 'cv-'));
 const cvModule = join(root, 'src/lib/cv.js');
 let source = await readFile(cvModule, 'utf8');
-for (const [language, cv] of Object.entries(cvContent)) {
-  const html = join(work, `${language}.html`);
-  const pdf = join(root, 'public', cv.file);
+const print = async (language, cv, folder) => {
+  const html = join(work, cv.file.replace('.pdf', '.html'));
+  const pdf = join(root, folder, cv.file);
   await writeFile(html, render(language, cv));
-  if (process.env.KEEP_HTML) await copyFile(html, join(process.env.KEEP_HTML, `cv-${language}.html`));
+  if (process.env.KEEP_HTML) await copyFile(html, join(process.env.KEEP_HTML, cv.file.replace('.pdf', '.html')));
   execFileSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { stdio: 'ignore' });
+  console.log(pdf);
+  return pdf;
+};
+
+for (const [language, cv] of Object.entries(cvContent)) {
+  const pdf = await print(language, cv, 'public');
   const key = createHash('sha256').update(await readFile(pdf)).digest('hex').slice(0, 12);
   source = source.replace(new RegExp(`(/${cv.file.replace('.', '\\.')}\\?v=)\\w+`), `$1${key}`);
-  console.log(cv.file, key);
 }
+await mkdir(join(root, 'cv-variants'), { recursive: true });
+for (const [language, cv] of Object.entries(cvVariants)) await print(language, cv, 'cv-variants');
 await writeFile(cvModule, source);
 // The older public link keeps serving the current Indonesian CV.
 await copyFile(join(root, 'public', cvContent.id.file), join(root, 'public/cv-ricky-nugraha.pdf'));

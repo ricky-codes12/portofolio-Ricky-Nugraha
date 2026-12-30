@@ -52,6 +52,9 @@ export const cvContent = {
       { name: 'Warga BNH', type: 'Proyek pribadi', tech: 'Next.js, PostgreSQL, Tesseract.js, Docker', points: [
         'Membangun aplikasi pendataan warga dengan OCR KTP lokal, pemeriksaan manual, akses berbasis role, TOTP MFA, dan audit log.',
       ] },
+      { name: 'Sistem ERP', type: 'Proyek perusahaan, dikembangkan mandiri', tech: 'React, Laravel, MySQL', points: [
+        'Membangun aplikasi bisnis internal PT Resvara Balawan Prakasa, dari perancangan hingga deployment.',
+      ] },
       { name: 'Hexa.AI', type: 'Proyek perusahaan bersama Bank QNB (v1)', tech: 'SvelteKit, Go, TypeScript, Docker', points: [
         'Berkontribusi pada aplikasi Web AI v1 dan v2, integrasi chatbot, dan pengujian integrasi API.',
       ] },
@@ -66,9 +69,7 @@ export const cvContent = {
     ],
     training: [
       ['Menjadi Front-End Web Developer Expert', 'Dicoding', '2026'],
-      ['Belajar Membuat Aplikasi Back-End untuk Pemula', 'Dicoding', '2026'],
       ['Bootcamp Batch 9: Data Science dan Machine Learning', 'Dicoding', '2025 - 2026'],
-      ['Data Analysis dan Power BI', 'BuildWithAngga', '2025'],
       ['Studi Independen MSIB Batch 6: Frontend Web Development', 'MSIB', '2024'],
     ],
     languages: 'Bahasa Indonesia (penutur asli), Bahasa Inggris (dasar)',
@@ -112,6 +113,9 @@ export const cvContent = {
       { name: 'Warga BNH', type: 'Personal project', tech: 'Next.js, PostgreSQL, Tesseract.js, Docker', points: [
         'Built a resident management application with local ID-card OCR, manual review, role-based access, TOTP MFA, and audit logs.',
       ] },
+      { name: 'ERP system', type: 'Company project, built independently', tech: 'React, Laravel, MySQL', points: [
+        'Built an internal business application for PT Resvara Balawan Prakasa, from planning to deployment.',
+      ] },
       { name: 'Hexa.AI', type: 'Company project with Bank QNB (v1)', tech: 'SvelteKit, Go, TypeScript, Docker', points: [
         'Contributed to Web AI v1 and v2, chatbot integration, and API integration testing.',
       ] },
@@ -126,11 +130,45 @@ export const cvContent = {
     ],
     training: [
       ['Front-End Web Developer Expert', 'Dicoding', '2026'],
-      ['Back-End Application Development for Beginners', 'Dicoding', '2026'],
       ['Bootcamp Batch 9: Data Science and Machine Learning', 'Dicoding', '2025 - 2026'],
-      ['Data Analysis and Power BI', 'BuildWithAngga', '2025'],
       ['MSIB Batch 6 Independent Study: Frontend Web Development', 'MSIB', '2024'],
     ],
     languages: 'Indonesian (native), English (basic)',
+  },
+};
+
+const pick = (cv, name) => cv.projects.find((project) => project.name === name);
+const aiFirst = (cv) => [cv.skills.find(([name]) => name === 'AI'), ...cv.skills.filter(([name]) => name !== 'AI')];
+const { id, en } = cvContent;
+
+// Tailored versions for AI roles. They are written to cv-variants/ and are not published on the site.
+export const cvVariants = {
+  id: {
+    ...id,
+    file: 'CV_Ricky_Nugraha_AI_Indonesia.pdf',
+    role: 'Software Engineer AI',
+    summary: 'Software engineer yang mengembangkan agen AI, chatbot, dan sistem RAG, lengkap dengan backend dan antarmukanya. Saat ini mengerjakan agen AI untuk tim sales di AugWork serta aplikasi AI dan IoT di Hexacode.',
+    skills: aiFirst(id),
+    projects: [
+      pick(id, 'AugWork AI BDR'),
+      { name: 'Hexa Chat Live', type: 'Proyek perusahaan, dikembangkan mandiri', tech: 'Svelte, Go, PostgreSQL, REST API', points: ['Membangun chatbot AI dan menghubungkan percakapannya ke layanan Hexa.AI melalui backend.'] },
+      { name: 'RAG dan fine-tuning', type: 'Eksperimen perusahaan', tech: 'RAG, fine-tuning, evaluasi LLM', points: ['Mengevaluasi kualitas respons LLM pada data SLIK, dengan dataset 500 hingga 100.000 data.'] },
+      pick(id, 'Hexa.AI'),
+      pick(id, 'Warga BNH'),
+    ],
+  },
+  en: {
+    ...en,
+    file: 'CV_Ricky_Nugraha_AI_English.pdf',
+    role: 'AI Software Engineer',
+    summary: 'Software engineer building AI agents, chatbots, and RAG systems, including their backends and interfaces. Currently working on an AI agent for sales teams at AugWork and on AI and IoT applications at Hexacode.',
+    skills: aiFirst(en),
+    projects: [
+      pick(en, 'AugWork AI BDR'),
+      { name: 'Hexa Chat Live', type: 'Company project, built independently', tech: 'Svelte, Go, PostgreSQL, REST API', points: ['Built an AI chatbot and connected its conversations to Hexa.AI services through the backend.'] },
+      { name: 'RAG and fine-tuning', type: 'Company experiments', tech: 'RAG, fine-tuning, LLM evaluation', points: ['Evaluated LLM response quality on SLIK credit data with datasets of 500 to 100,000 records.'] },
+      pick(en, 'Hexa.AI'),
+      pick(en, 'Warga BNH'),
+    ],
   },
 };
