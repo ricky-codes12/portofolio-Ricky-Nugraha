@@ -17,8 +17,8 @@ Order: hero, featured projects, project list, mini game, experience, skills, abo
 ## Interaction and accessibility
 The mini game (`Game.jsx`, rules in `src/lib/signalGame.js`) loads on demand, is silent and keeps the best score in localStorage only. Native links for navigation, buttons for dialogs. Preserve visible keyboard focus, Escape behavior and labelled controls. Motion is the hero entrance, the AugWork flow (plays once in view, with pause and replay), the experience rail, one-time scroll reveals (`src/lib/useReveal.js`) and small hover responses; a paper plane on contact submit (it returns when sending fails), a parachuting CV after a CV download, the burger menu reveal and its 0.9s section transition (tap to skip, burger menu only); all of it is off under reduced motion. Support Indonesian, English, Chinese and Arabic, including RTL layout.
 
-## CV constraint
-The October 25 CV PDFs, public filenames, cache versions, CVPicker behavior and chat download actions are preserved by this refresh. Do not rewrite CV contents as part of visual changes.
+## CV
+Edit `scripts/cv-content.mjs`, then run `node scripts/generate-cv.mjs` to rebuild both PDFs and the cache keys in `src/lib/cv.js`. Keep the public filenames. The CV shares the site typeface and colours, stays single-column with selectable text for applicant tracking systems, and only lists merged or shipped work.
 
 ## Verification
-Run build, lint and diff checks. Exercise both themes, four locales, desktop and phone layouts, featured project actions and CV menus in a browser. Compare SHA-256 hashes of CV files and shared CV code with the pre-change baseline.
+Run build, lint and diff checks. Exercise both themes, four locales, desktop and phone layouts, featured project actions and CV menus in a browser. After changing the CV, check both PDFs visually and with `pdftotext`.
