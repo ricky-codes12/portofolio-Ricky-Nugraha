@@ -2,7 +2,7 @@
 // Each photo uses { src: '/projects/hexa/name.webp', caption: { id: '...', en: '...' } }.
 const projects = [
   {
-    id: 'sensor', title: 'Hexa.Sensor', tech: ['Go', 'SvelteKit', 'TypeScript', 'PostgreSQL', 'PostGIS', 'IoT'], photos: [
+    id: 'sensor', title: 'Hexa.Sensor — Sinar Mas Forestry', tech: ['Go', 'SvelteKit', 'TypeScript', 'PostgreSQL', 'PostGIS', 'IoT'], photos: [
       {
             "src": "/projects/hexa/hexa-sensor-live-map.webp",
             "caption": {
@@ -46,8 +46,8 @@ const projects = [
             }
       }
 ],
-    idContent: { type: 'Platform IoT', role: 'Kontributor pengembangan', desc: 'Platform IoT untuk pengelolaan perangkat, pemrosesan telemetri, pemantauan lokasi, serta aturan dan alarm.', contribution: 'Berkontribusi dalam pengembangan Hexa.Sensor sebagai bagian dari tim pengembang ekosistem Hexa.', evidence: 'Dashboard pemantauan, pengelolaan perangkat, atau tampilan telemetri.' },
-    enContent: { type: 'IoT platform', role: 'Development contributor', desc: 'An IoT platform for device management, telemetry processing, location monitoring, rules, and alarms.', contribution: 'Contributed to Hexa.Sensor as part of the Hexa ecosystem development team.', evidence: 'Monitoring dashboard, device management, or telemetry views.' },
+    idContent: { type: 'Platform IoT', role: 'Kontributor pengembangan', desc: 'Proyek IoT bekerja sama dengan Sinar Mas Forestry untuk pengelolaan perangkat, pemrosesan telemetri, pemantauan lokasi, serta aturan dan alarm.', contribution: 'Berkontribusi dalam pengembangan Hexa.Sensor sebagai bagian dari tim pengembang ekosistem Hexa.', evidence: 'Dashboard pemantauan, pengelolaan perangkat, atau tampilan telemetri.' },
+    enContent: { type: 'IoT platform', role: 'Development contributor', desc: 'An IoT collaboration with Sinar Mas Forestry for device management, telemetry processing, location monitoring, rules, and alarms.', contribution: 'Contributed to Hexa.Sensor as part of the Hexa ecosystem development team.', evidence: 'Monitoring dashboard, device management, or telemetry views.' },
   },
   {
     id: 'simulator', title: 'Hexa.Simulator', tech: ['Go', 'Svelte', 'PostgreSQL', 'MQTT', 'Teltonika TCP', 'HTTP'], photos: [
@@ -144,7 +144,7 @@ const projects = [
     enContent: { type: 'AI chatbot', role: 'Independent development', desc: 'An AI conversation application integrated with Hexa.AI services.', contribution: 'Independently developed the chatbot using Svelte, Go, and PostgreSQL, connecting conversations to Hexa.AI services through the backend.', evidence: 'Conversation interface, chat history management, or AI integration results.' },
   },
   {
-    id: 'ai', title: 'Hexa.AI v1 & v2', tech: ['AI Integration', 'Go', 'SvelteKit', 'TypeScript', 'Docker'], photos: [
+    id: 'ai', title: 'Hexa.AI v1 (Bank QNB) & v2', tech: ['AI Integration', 'Go', 'SvelteKit', 'TypeScript', 'Docker'], photos: [
       {
             "src": "/projects/hexa/hexa-ai-overview.webp",
             "caption": {
@@ -188,8 +188,8 @@ const projects = [
             }
       }
 ],
-    idContent: { type: 'Platform AI', role: 'Kontribusi pengembangan & integrasi', desc: 'Pengembangan aplikasi Web AI versi 1 dan 2 dalam ekosistem Hexa.', contribution: 'Terlibat dalam pengembangan aplikasi Web AI v1 dan v2, integrasi chatbot dengan Hexa-v2, serta pengujian integrasi Hexa v1 API.', evidence: 'Tampilan aplikasi v1 dan v2, alur integrasi, atau dokumentasi fitur yang dikerjakan.' },
-    enContent: { type: 'AI platform', role: 'Development & integration contributor', desc: 'Development of Web AI applications across versions 1 and 2 in the Hexa ecosystem.', contribution: 'Participated in developing Web AI v1 and v2 applications, integrating the chatbot with Hexa-v2, and testing Hexa v1 API integration.', evidence: 'Version 1 and 2 interfaces, integration flows, or documentation of contributed features.' },
+    idContent: { type: 'Platform AI', role: 'Kontribusi pengembangan & integrasi', desc: 'Pengembangan aplikasi Web AI versi 1 (kerja sama Bank QNB) dan versi 2 dalam ekosistem Hexa.', contribution: 'Terlibat dalam pengembangan aplikasi Web AI v1 dan v2, integrasi chatbot dengan Hexa-v2, serta pengujian integrasi Hexa v1 API.', evidence: 'Tampilan aplikasi v1 dan v2, alur integrasi, atau dokumentasi fitur yang dikerjakan.' },
+    enContent: { type: 'AI platform', role: 'Development & integration contributor', desc: 'Development of Web AI v1 in collaboration with Bank QNB, and v2 within the Hexa ecosystem.', contribution: 'Participated in developing Web AI v1 and v2 applications, integrating the chatbot with Hexa-v2, and testing Hexa v1 API integration.', evidence: 'Version 1 and 2 interfaces, integration flows, or documentation of contributed features.' },
   },
   {
     id: 'rag-finetuning', title: 'RAG & Fine-tuning LLM', tech: ['RAG', 'Fine-tuning', 'LLM Evaluation', 'SLIK'], photos: [
