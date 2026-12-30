@@ -12,7 +12,7 @@ function Skills({ language }) {
       </div>
 
       <div className="skills__groups">
-        {t.skills.groups.map((group, index) => (
+        {[...t.skills.groups, { title: language === 'id' ? 'Kolaborasi & Manajemen Proyek' : 'Collaboration & Project Management', items: ['Linear', 'Slack'] }].map((group, index) => (
           <div className={`skills__group${index < CORE_GROUPS ? " skills__group--core" : ""}`} key={group.title} data-reveal>
             <h3>{group.title}</h3>
             <ul>{group.items.map((skill) => <li key={skill}>{skill}</li>)}</ul>
