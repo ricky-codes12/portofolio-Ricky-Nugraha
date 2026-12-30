@@ -20,18 +20,20 @@ const css = `
 body { width: 210mm; color: #0d1b22; font: 11pt/1.42 Schibsted, sans-serif; font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
+/* Avoid positioned text: Chrome paints it last, which scrambles the PDF reading order for applicant tracking systems. */
 /* Both pages share one axis: a tinted 62mm rail and the main column. */
-.page { position: relative; display: grid; grid-template-columns: 62mm 1fr; height: 297mm; overflow: hidden; background: linear-gradient(90deg, #edf3f5 62mm, #fff 62mm); }
+.page { display: grid; grid-template-columns: 62mm 1fr; height: 297mm; overflow: hidden; background: linear-gradient(90deg, #edf3f5 62mm, #fff 62mm); }
 .page + .page { break-before: page; }
 .first { grid-template-rows: 66mm 1fr; }
 
-header { position: relative; grid-column: 1 / -1; padding: 13mm 0 0 14mm; color: #f2f7f8; background: #0a1218; }
+header { display: grid; grid-template-columns: 73mm 1fr 51.4mm; grid-column: 1 / -1; padding-left: 14mm; color: #f2f7f8; background: #0a1218; }
 h1 { font-size: 42pt; font-weight: 800; line-height: 0.98; letter-spacing: -1.4pt; }
 h1 span { display: block; }
 .role { margin-top: 5mm; color: #4fd3e8; font-size: 16pt; font-weight: 600; line-height: 1.2; }
-.contact { position: absolute; top: 14.5mm; left: 87mm; color: #c9d6dc; font-size: 10pt; line-height: 1.3; }
+.intro { padding-top: 13mm; }
+.contact { padding-top: 14.5mm; color: #c9d6dc; font-size: 10pt; line-height: 1.3; }
 .contact li { margin-bottom: 1.9mm; white-space: nowrap; }
-header img { position: absolute; top: 0; right: 0; width: 51.4mm; height: 66mm; object-fit: cover; }
+header img { display: block; width: 51.4mm; height: 66mm; object-fit: cover; }
 
 main { grid-column: 2; padding: 10mm 14mm 0 10mm; }
 aside { grid-column: 1; grid-row: 2; padding: 10mm 8mm 0 14mm; font-size: 10.5pt; line-height: 1.45; }
@@ -43,8 +45,7 @@ article + article { margin-top: 5mm; }
 h3 { font-size: 12.5pt; font-weight: 700; line-height: 1.3; }
 .meta { display: flex; justify-content: space-between; gap: 5mm; color: #51636d; }
 .points { margin-top: 1.4mm; }
-.points li { position: relative; margin-top: 0.9mm; padding-left: 4.4mm; }
-.points li::before { content: ""; position: absolute; top: 2.15mm; left: 0; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #19a3b8; }
+.points li { margin-top: 0.9mm; padding-left: 4.4mm; background: radial-gradient(circle at 0.8mm 2.9mm, #19a3b8 0.72mm, transparent 0.78mm) no-repeat; }
 
 aside section + section { margin-top: 7mm; }
 aside h2 { margin-bottom: 2.5mm; font-size: 13pt; }
@@ -75,7 +76,7 @@ const h = (cv) => Object.fromEntries(Object.entries(cv.headings).map(([key, valu
 
 const render = (language, cv) => `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><title>CV Ricky Nugraha - ${esc(cv.role)}</title><style>${css}</style></head><body>
 <div class="page first">
-<header><h1><span>Ricky </span><span>Nugraha</span></h1><p class="role">${esc(cv.role)}</p><ul class="contact">${cv.contact.map(([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}<li>${esc(cv.location)}</li></ul><img src="data:image/jpeg;base64,${photo}" alt="Ricky Nugraha"></header>
+<header><div class="intro"><h1><span>Ricky </span><span>Nugraha</span></h1><p class="role">${esc(cv.role)}</p></div><ul class="contact">${cv.contact.map(([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}<li>${esc(cv.location)}</li></ul><img src="data:image/jpeg;base64,${photo}" alt="Ricky Nugraha"></header>
 <aside>
 <section>${h(cv).skills}${cv.skills.map(([name, items]) => `<h3>${esc(name)}</h3><p>${esc(items)}</p>`).join('')}</section>
 <section>${h(cv).languages}<p>${cv.languages.split(', ').map(esc).join('<br>')}</p></section>
