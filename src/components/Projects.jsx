@@ -68,9 +68,10 @@ function Projects({ language }) {
 
       <article className="featured">
         <div className="featured__body" data-reveal>
-          <div><h3>AugWork</h3><p className="featured__category">AI Workforce Platform</p></div>
+          <div><h3>AugWork</h3><p className="featured__category">{intro.augwork.category}</p></div>
           <div>
-            <p className="featured__summary">{language === "id" ? "Kontribusi pengembangan platform AI workforce, automated testing, kualitas kode, CI/CD, dan perbaikan keamanan." : "Contributed to an AI workforce platform through automated testing, code quality, CI/CD and security remediation."}</p>
+            <p className="featured__summary">{intro.augwork.summary}</p>
+            <ul className="job__points">{intro.augwork.points.map((point) => <li key={point}>{point}</li>)}</ul>
             <p className="featured__tech">TypeScript, Next.js, Vitest, ESLint, GitHub Actions, Linear, Slack</p>
             <a className="text-link" href="https://augwork.ai/" target="_blank" rel="noreferrer">AugWork <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
