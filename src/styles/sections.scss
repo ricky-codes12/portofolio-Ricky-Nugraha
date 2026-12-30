@@ -259,73 +259,45 @@ body { font-size: 16px; line-height: 1.6; }
 // AugWork flow illustration
 .flow {
   margin: 0;
-  padding: clamp(20px, 3.5vw, 48px);
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px);
   border-radius: var(--radius);
   background: var(--soft);
 
-  &__switch { display: flex; width: fit-content; margin: 0 auto clamp(24px, 3.5vw, 44px); padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--page-bg); }
-  &__switch button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; color: var(--muted); background: none; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: color 0.2s ease, background 0.2s ease; }
-  &__switch button[aria-pressed="true"] { color: var(--on-brand); background: var(--brand-fill); }
-  &[data-allowed="false"] &__switch button[aria-pressed="true"] { color: var(--page-bg); background: var(--rose); }
+  figcaption { margin-bottom: clamp(24px, 3vw, 40px); font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; text-align: center; }
 
-  &__stage { --active: var(--brand); display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 96px minmax(0, 1.15fr); align-items: center; }
-  &[data-allowed="false"] &__stage { --active: var(--rose); }
+  &__steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  &__steps::before, &__steps::after { content: ""; position: absolute; top: calc(var(--node) / 2 - 1px); inset-inline: 10%; height: 2px; background: var(--line); }
+  &__steps::after { background: var(--brand); transform-origin: left; animation: flow-draw 2.4s linear 0.3s both; }
+  --node: clamp(48px, 5.4vw, 72px);
 
-  &__node { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-solid); font-weight: 600; line-height: 1.3; }
-  &__node svg { flex: none; color: var(--muted); }
-  &__node--reply { animation: flow-in 0.5s ease both; }
-  &__node--check { animation: flow-lit 0.4s ease 0.9s both; }
-  &__node--check svg { color: var(--active); }
+  &__step { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 14px; padding: 0; border: 0; color: var(--muted); background: none; font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer; }
+  &__icon { display: grid; place-items: center; width: var(--node); height: var(--node); border: 2px solid var(--brand); border-radius: 50%; color: var(--brand-strong); background: var(--panel-solid); transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease; animation: flow-node 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.3s + var(--i) * 0.6s) both; }
+  &__step:hover &__icon { box-shadow: 0 0 0 6px var(--tint); }
+  &__step[aria-pressed="true"] { color: var(--ink); }
+  &__step[aria-pressed="true"] &__icon { color: var(--on-brand); background: var(--brand-fill); box-shadow: 0 0 0 6px var(--tint); }
 
-  &__line { height: 2px; background: var(--active); transform-origin: left; animation: flow-draw-x 0.45s ease 0.45s both; }
+  &__panels { display: grid; max-width: 46ch; margin: clamp(24px, 3vw, 40px) auto 0; text-align: center; }
+  &__panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s ease; }
+  &__panel[data-active="true"] { visibility: visible; opacity: 1; }
+  &__panel h4 { display: none; margin: 0 0 6px; font-size: 19px; font-weight: 700; }
+  &__panel p { margin: 0; font-size: 17px; text-wrap: balance; }
+  &__panel &__mine { margin-top: 10px; color: var(--brand-strong); font-size: 15px; font-weight: 600; }
 
-  &__branch { position: relative; align-self: stretch; }
-  &__path { position: absolute; inset: 0; }
-  &__path--active { animation: flow-wipe-x 0.6s ease 1.25s both; }
-  &__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  &__svg--tall { display: none; }
-  &__svg path { fill: none; stroke: var(--line); stroke-width: 2; }
-  &__path--active path { stroke: var(--active); }
-
-  &__ends { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
-  &__node--end { justify-content: flex-start; color: var(--muted); }
-  &__node--end.is-active { color: var(--ink); animation: flow-lit 0.4s ease 1.75s both; }
-  &__node--end.is-active svg { color: var(--active); }
-
-  figcaption { max-width: 60ch; margin: clamp(20px, 3vw, 36px) auto 0; color: var(--muted); font-size: 15px; text-align: center; text-wrap: balance; }
-  &--idle * { animation-play-state: paused !important; }
+  &--idle *, &--idle *::after { animation-play-state: paused !important; }
 }
 
-[dir="rtl"] .flow {
-  &__line { transform-origin: right; }
-  &__branch { transform: scaleX(-1); }
-}
+[dir="rtl"] .flow__steps::after { transform-origin: right; }
 
-@keyframes flow-in { from { opacity: 0; transform: scale(0.94); } }
-@keyframes flow-lit { from { border-color: var(--line); } to { border-color: var(--active); } }
-@keyframes flow-draw-x { from { transform: scaleX(0); } }
-@keyframes flow-draw-y { from { transform: scaleY(0); } }
-@keyframes flow-wipe-x { from { clip-path: inset(-4px 100% -4px 0); } to { clip-path: inset(-4px 0 -4px 0); } }
-@keyframes flow-wipe-y { from { clip-path: inset(0 -4px 100% -4px); } to { clip-path: inset(0 -4px 0 -4px); } }
+@keyframes flow-draw { from { transform: scaleX(0); } }
+@keyframes flow-node { from { border-color: var(--line); color: var(--muted); transform: scale(0.84); } 60% { transform: scale(1.08); } }
 
 @media (max-width: 760px) {
-  .flow {
-    &__stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-    &__node { min-height: 60px; font-size: 15px; }
-    &__node--reply, &__node--check { width: min(100%, 260px); }
-    &__line { width: 2px; height: 36px; transform-origin: top; animation-name: flow-draw-y; }
-    &__branch { width: 100%; height: 52px; }
-    &__svg--wide { display: none; }
-    &__svg--tall { display: block; }
-    &__path--active { animation-name: flow-wipe-y; }
-    &__ends { width: 100%; grid-template: auto / 1fr 1fr; gap: 12px; }
-    &__node--end { flex-direction: column; justify-content: center; text-align: center; }
-  }
+  .flow__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flow__panel h4 { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow * { animation: none !important; }
-  .flow__node--check, .flow__node--end.is-active { border-color: var(--active); }
+  .flow__icon, .flow__steps::after { animation: none; }
 }
 
 .projects__more { margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.02em; }

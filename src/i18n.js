@@ -416,7 +416,7 @@ export const translations = {
         github: "GitHub",
         instagram: "Instagram",
       },
-      bottom: "(c) 2026 Ricky Nugraha. All Rights Reserved.",
+      bottom: "(c) 2027 Ricky Nugraha. All Rights Reserved.",
     },
   },
   en: {
@@ -834,7 +834,7 @@ export const translations = {
         github: "GitHub",
         instagram: "Instagram",
       },
-      bottom: "(c) 2026 Ricky Nugraha. All Rights Reserved.",
+      bottom: "(c) 2027 Ricky Nugraha. All Rights Reserved.",
     },
   },
 };
