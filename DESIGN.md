@@ -12,10 +12,10 @@ One cyan accent on deep blue-green neutrals, in dark and light themes. Type is S
 ## Layout and content
 AugWork has no publishable screenshot, so `AugworkFlow` shows a simplified AI BDR flow and marks the steps Ricky contributed to.
 
-Order: hero, featured projects, project list, experience, skills, about, education, certificates, contact. Feature Warga BNH (personal) and Hexa.Simulator (company); distinguish ownership in text. Every project opens the same details dialog. Experience runs newest first, with extra points behind a native disclosure. Store screenshots as WebP.
+Order: hero, featured projects, project list, mini game, experience, skills, about, education, certificates, contact. Feature Warga BNH (personal) and Hexa.Simulator (company); distinguish ownership in text. Every project opens the same details dialog. Experience runs newest first, with extra points behind a native disclosure. Store screenshots as WebP.
 
 ## Interaction and accessibility
-Native links for navigation, buttons for dialogs. Preserve visible keyboard focus, Escape behavior and labelled controls. Motion is the hero entrance, the AugWork flow (plays once in view, with pause and replay), the experience rail, one-time scroll reveals (`src/lib/useReveal.js`) and small hover responses; all of it is off under reduced motion. Support Indonesian, English, Chinese and Arabic, including RTL layout.
+The mini game (`Game.jsx`, rules in `src/lib/signalGame.js`) loads on demand, is silent and keeps the best score in localStorage only. Native links for navigation, buttons for dialogs. Preserve visible keyboard focus, Escape behavior and labelled controls. Motion is the hero entrance, the AugWork flow (plays once in view, with pause and replay), the experience rail, one-time scroll reveals (`src/lib/useReveal.js`) and small hover responses; all of it is off under reduced motion. Support Indonesian, English, Chinese and Arabic, including RTL layout.
 
 ## CV constraint
 The October 25 CV PDFs, public filenames, cache versions, CVPicker behavior and chat download actions are preserved by this refresh. Do not rewrite CV contents as part of visual changes.

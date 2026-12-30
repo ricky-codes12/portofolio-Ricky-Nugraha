@@ -3,6 +3,7 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
+import Game from "../components/Game";
 import Experience from "../components/Experience";
 import Education from "../components/Education";
 import Certificates from "../components/Certificates";
@@ -22,6 +23,7 @@ function Home({ theme, onToggleTheme, language, onChangeLanguage }) {
       <main>
         <Hero language={language} />
         <Projects language={language} />
+        <Game language={language} />
         <Experience language={language} />
         <Skills language={language} />
         <About language={language} />
