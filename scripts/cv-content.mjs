@@ -29,7 +29,7 @@ export const cvContent = {
         'Mengembangkan ekstraksi dan deduplikasi data prospek.',
         'Menyiapkan infrastruktur server berbasis Linux dan Docker.',
       ] },
-      { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa', period: 'Feb 2026 - Jun 2026', points: [
+      { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa (Kontrak)', period: 'Feb 2026 - Jun 2026', points: [
         'Mengembangkan mandiri website dan sistem ERP, dari perancangan hingga deployment.',
         'Membangun antarmuka responsif, mengelola integrasi data, dan memelihara aplikasi internal.',
       ] },
@@ -90,7 +90,7 @@ export const cvContent = {
         'Developed lead data extraction and deduplication.',
         'Set up Linux and Docker server infrastructure.',
       ] },
-      { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa', period: 'Feb 2026 - Jun 2026', points: [
+      { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa (Contract)', period: 'Feb 2026 - Jun 2026', points: [
         'Independently developed a website and ERP system, from planning to deployment.',
         'Built responsive interfaces, managed data integration, and maintained internal applications.',
       ] },

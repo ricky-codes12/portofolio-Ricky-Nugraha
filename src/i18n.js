@@ -322,6 +322,7 @@ export const translations = {
           period: "Feb 2026 - Jun 2026",
           role: "Fullstack Developer",
           company: "PT Resvara Balawan Prakasa",
+          contract: true,
           desc: "Mengembangkan website company profile dan sistem ERP perusahaan secara mandiri, mulai dari perancangan, pengembangan frontend dan backend, hingga deployment. Membangun antarmuka responsif, mengelola integrasi data, serta membantu pengelolaan database dan sistem internal perusahaan. Melakukan debugging, perbaikan bug, dan maintenance agar aplikasi tetap dapat digunakan dengan baik. Turut memberikan dukungan IT untuk kendala perangkat, software, printer, dan jaringan dasar.",
         },
         {
@@ -740,6 +741,7 @@ export const translations = {
           period: "Feb 2026 - Jun 2026",
           role: "Fullstack Developer",
           company: "PT Resvara Balawan Prakasa",
+          contract: true,
           desc: "Independently developed the company's profile website and ERP system, from planning and frontend and backend development through deployment. Built responsive interfaces, managed data integration, and supported internal database and system management. Debugged issues, fixed bugs, and maintained the applications to keep them usable. Also provided IT support for device, software, printer, and basic network issues.",
         },
         {

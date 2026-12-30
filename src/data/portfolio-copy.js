@@ -1,5 +1,6 @@
 const content = {
   id: {
+    contract: "Kontrak",
     cvThanks: "CV meluncur. Makasih!",
     present: "Sekarang",
     augwork: {
@@ -33,6 +34,7 @@ const content = {
     simulator: "Simulator perangkat GPS dan sensor IoT untuk menguji telemetri, koneksi terputus, dan pemulihan perangkat.",
   },
   en: {
+    contract: "Contract",
     cvThanks: "CV on its way. Thanks!",
     present: "Present",
     augwork: {
@@ -66,6 +68,7 @@ const content = {
     simulator: "GPS and IoT device simulation for testing telemetry, connection loss, and device recovery.",
   },
   zh: {
+    contract: "合同制",
     cvThanks: "简历已出发，谢谢！",
     present: "至今",
     augwork: {
@@ -97,6 +100,7 @@ const content = {
     simulator: "GPS 与物联网设备模拟器，用于测试遥测、连接中断和设备恢复。",
   },
   ar: {
+    contract: "عقد",
     cvThanks: "السيرة في الطريق، شكرًا!",
     present: "حتى الآن",
     augwork: {
