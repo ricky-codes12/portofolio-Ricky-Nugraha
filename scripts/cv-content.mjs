@@ -22,11 +22,11 @@ export const cvContent = {
     summary: 'Fullstack developer yang mengembangkan aplikasi web, platform IoT, dan integrasi AI, dari antarmuka dan backend hingga deployment. Saat ini mengerjakan agen AI untuk tim sales di AugWork serta simulator perangkat IoT di Hexacode.',
     jobs: [
       { role: 'Junior Software Engineer AI', company: 'PT Hexacode Teknologi Indonesia', period: 'Jun 2026 - Sekarang', points: [
-        'Berkontribusi pada AI BDR di AugWork, agen AI untuk riset dan balasan prospek.',
-        'Membangun mandiri Hexa.Simulator dan chatbot Hexa Chat Live dengan Svelte dan Go.',
-        'Berkontribusi pada Hexa.Sensor, platform IoT untuk telemetri, lokasi, dan alarm.',
+        'Berkontribusi pada AI BDR AugWork, agen AI untuk tim sales.',
+        'Membangun mandiri Hexa.Simulator dan chatbot Hexa Chat Live.',
+        'Berkontribusi pada Hexa.Sensor, platform pemantauan IoT.',
         'Mengevaluasi respons LLM lewat eksperimen RAG dan fine-tuning, 500 hingga 100.000 data.',
-        'Mengembangkan ekstraksi data prospek, deteksi duplikat, serta ekspor CSV dan Excel.',
+        'Mengembangkan ekstraksi dan deduplikasi data prospek.',
         'Menyiapkan infrastruktur server berbasis Linux dan Docker.',
       ] },
       { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa', period: 'Feb 2026 - Jun 2026', points: [
@@ -34,7 +34,7 @@ export const cvContent = {
         'Membangun antarmuka responsif, mengelola integrasi data, dan memelihara aplikasi internal.',
       ] },
       { role: 'IT Support', company: 'PT Tigris', period: 'Mar 2025 - Jan 2026', points: [
-        'Menangani instalasi dan perbaikan komputer, software, serta printer.',
+        'Menangani perbaikan komputer, software, dan printer.',
       ] },
       { role: 'Freelance Data Entry', company: 'DPRD Jakarta Selatan', period: 'Jan 2024 - Jun 2024', points: [
         'Mengolah data pemilu dan membuat visualisasi untuk mendukung pelaporan.',
@@ -82,11 +82,11 @@ export const cvContent = {
     summary: 'Fullstack developer building web applications, IoT platforms, and AI integrations, from interface and backend to deployment. Currently working on an AI agent for sales teams at AugWork and an IoT device simulator at Hexacode.',
     jobs: [
       { role: 'Junior Software Engineer AI', company: 'PT Hexacode Teknologi Indonesia', period: 'Jun 2026 - Present', points: [
-        'Contribute to AI BDR at AugWork, an AI agent for prospect research and replies.',
-        'Independently built Hexa.Simulator and Hexa Chat Live with Svelte and Go.',
-        'Contributed to Hexa.Sensor, an IoT platform for telemetry, location, and alarms.',
+        'Contribute to AugWork AI BDR, an AI agent for sales teams.',
+        'Independently built Hexa.Simulator and the Hexa Chat Live chatbot.',
+        'Contributed to Hexa.Sensor, an IoT monitoring platform.',
         'Ran RAG and fine-tuning experiments on 500 to 100,000 records to evaluate LLM responses.',
-        'Developed lead data extraction, duplicate detection, and CSV and Excel exports.',
+        'Developed lead data extraction and deduplication.',
         'Set up Linux and Docker server infrastructure.',
       ] },
       { role: 'Fullstack Developer', company: 'PT Resvara Balawan Prakasa', period: 'Feb 2026 - Jun 2026', points: [
@@ -94,7 +94,7 @@ export const cvContent = {
         'Built responsive interfaces, managed data integration, and maintained internal applications.',
       ] },
       { role: 'IT Support', company: 'PT Tigris', period: 'Mar 2025 - Jan 2026', points: [
-        'Installed, inspected, and repaired computers, software, and printers for daily operations.',
+        'Maintained and repaired computers, software, and printers.',
       ] },
       { role: 'Freelance Data Entry', company: 'DPRD Jakarta Selatan', period: 'Jan 2024 - Jun 2024', points: [
         'Processed election data and created visualizations to support reporting.',
@@ -121,7 +121,7 @@ export const cvContent = {
       ['DevOps and tools', 'Docker, Linux, Git, GitHub Actions, Vercel, Vitest, ESLint, Linear'],
     ],
     education: [
-      ['Universitas Indraprasta PGRI', "Bachelor's degree in Informatics Engineering, GPA 3.60/4.00", '2020 - 2024'],
+      ['Universitas Indraprasta PGRI', "Bachelor's, Informatics Engineering, GPA 3.60/4.00", '2020 - 2024'],
       ['SMK Kemala Bhayangkari Delog', 'Computer and Network Engineering', '2017 - 2020'],
     ],
     training: [
