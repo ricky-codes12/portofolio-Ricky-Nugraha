@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Moon, Sun } from "lucide-react";
 import { getTranslations } from "../i18n";
+import MenuTransition from "./MenuTransition";
 
 function LanguageFlag({ language }) {
   if (language === "zh") {
@@ -52,6 +53,7 @@ const languageOptions = [
 function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [trip, setTrip] = useState(null);
   const languageRef = useRef(null);
   const t = getTranslations(language);
 
@@ -71,6 +73,24 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
+  const openSection = (event, link) => {
+    // Desktop links and reduced motion keep the normal anchor behaviour.
+    if (!open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(false);
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation(); // Lenis would otherwise start its own scroll.
+    if (!trip) setTrip(link);
+  };
+
+  const arrive = (link) => {
+    setOpen(false);
+    const section = document.querySelector(link);
+    section?.scrollIntoView({ behavior: "instant", block: "start" });
+    window.history.pushState(null, "", link);
+  };
+
   const menus = [
     { name: t.nav.projects, link: "#projects" },
     { name: t.nav.experience, link: "#experience" },
@@ -85,13 +105,13 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
         Ricky Nugraha
       </a>
 
-      <nav className={open ? "navbar__menu active" : "navbar__menu"}>
+      <nav className={`navbar__menu${open ? " active" : ""}${trip ? " navbar__menu--instant" : ""}`}>
         {menus.map((menu, index) => (
           <a
             key={menu.name}
             href={menu.link}
             style={{ "--i": index }}
-            onClick={() => setOpen(false)}
+            onClick={(event) => openSection(event, menu.link)}
           >
             {menu.name}
           </a>
@@ -154,6 +174,7 @@ function Navbar({ theme, onToggleTheme, language, onChangeLanguage }) {
           <span className="burger" aria-hidden="true"><span /><span /><span /></span>
         </button>
       </div>
+      {trip ? <MenuTransition target={trip} onArrive={arrive} onDone={() => setTrip(null)} /> : null}
     </header>
   );
 }

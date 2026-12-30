@@ -759,3 +759,51 @@ body { font-size: 16px; line-height: 1.6; }
   .navbar .burger span, .navbar__menu, .navbar__menu a, .navbar__menu.active a { transition: none !important; }
   .contact__send svg { animation: none !important; }
 }
+
+// Burger menu transition: the CV character runs past while a curtain hides the jump
+.navbar__menu--instant, .navbar__menu--instant a { transition: none !important; }
+
+.menu-trip {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  overflow: hidden;
+  direction: ltr;
+  touch-action: manipulation;
+
+  &__curtain { position: absolute; inset: 0 -12vw; background: var(--brand); animation: trip-curtain var(--trip) both; }
+}
+
+.runner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  margin: -90px 0 0 -90px;
+  animation: runner-dash var(--trip) both;
+
+  svg { display: block; overflow: visible; animation: runner-bob 0.15s ease-in-out infinite alternate; }
+  circle { fill: #0d1b22; }
+  &__sheet, .runner__prop { fill: #fff; stroke: #0d1b22; stroke-width: 3; }
+  &__fold { fill: #d3dde1; stroke: #0d1b22; stroke-width: 3; stroke-linejoin: round; }
+  &__limb, &__smile { fill: none; stroke: #0d1b22; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  &__lines { fill: none; stroke: #9db0b9; stroke-width: 3; stroke-linecap: round; }
+  &__leg { transform-origin: 70px 96px; animation: runner-leg 0.15s ease-in-out infinite alternate; }
+  &__leg--back { animation-direction: alternate-reverse; }
+  &__wave { transform-origin: 95px 62px; animation: runner-wave 0.15s ease-in-out infinite alternate; }
+}
+
+@keyframes trip-curtain {
+  from { transform: translateX(-100%); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  40%, 52% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1); }
+  to { transform: translateX(100%); }
+}
+@keyframes runner-dash {
+  from { transform: translateX(calc(-50vw - 100px)); animation-timing-function: ease-out; }
+  35% { transform: translateX(-24px); animation-timing-function: linear; }
+  62% { transform: translateX(24px); animation-timing-function: ease-in; }
+  to { transform: translateX(calc(50vw + 100px)); }
+}
+@keyframes runner-bob { from { transform: translateY(0) rotate(4deg); } to { transform: translateY(-9px) rotate(7deg); } }
+@keyframes runner-leg { from { transform: rotate(38deg); } to { transform: rotate(-38deg); } }
+@keyframes runner-wave { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
